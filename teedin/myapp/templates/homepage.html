@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Modern Estate | Premium Land &amp; Property</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed-dim": "#c3c9b8",
+                        "on-primary": "#ffffff",
+                        "primary": "#000f27",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#888e7f",
+                        "on-error": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "surface-bright": "#f8f9fa",
+                        "on-surface": "#191c1d",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#d6e3ff",
+                        "primary-container": "#0b2447",
+                        "on-tertiary-fixed-variant": "#43493c",
+                        "secondary-fixed-dim": "#a0d3a5",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary-fixed": "#181d13",
+                        "on-primary-fixed": "#011b3e",
+                        "background": "#f8f9fa",
+                        "tertiary-container": "#21261b",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#3e6d47",
+                        "surface-variant": "#e1e3e4",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#b9ecbd",
+                        "tertiary": "#0b1107",
+                        "on-secondary-fixed": "#00210a",
+                        "inverse-primary": "#b1c7f3",
+                        "surface": "#f8f9fa",
+                        "on-surface-variant": "#44474e",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#778cb5",
+                        "surface-container-highest": "#e1e3e4",
+                        "tertiary-fixed": "#dfe5d4",
+                        "on-primary-fixed-variant": "#32476c",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#22502d",
+                        "outline-variant": "#c4c6cf",
+                        "secondary": "#3a6843",
+                        "on-background": "#191c1d",
+                        "inverse-surface": "#2e3132",
+                        "primary-fixed-dim": "#b1c7f3",
+                        "outline": "#74777f",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-fixed": "#bcefc0",
+                        "surface-tint": "#4a5f85",
+                        "surface-container-low": "#f3f4f5"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .tonal-shift {
+            transition: background-color 0.3s ease;
+        }
+
+        .natural-bloom {
+            box-shadow: 0 12px 32px rgba(25, 28, 29, 0.04), 0 4px 8px rgba(25, 28, 29, 0.02);
+        }
+    </style>
+</head>
+
+<body class="bg-background font-body text-on-surface antialiased">
+    <!-- Top Navigation Bar -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none font-manrope antialiased tracking-tight">
+        <div class="flex justify-between items-center px-8 h-20 w-full mx-auto max-w-screen-2xl">
+            <div class="text-xl font-bold text-slate-900 dark:text-slate-50">Modern Estate</div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a class="text-slate-900 dark:text-white font-semibold border-b-2 border-slate-900 dark:border-white pb-1"
+                    href="#">Marketplace</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
+                    href="#">Land</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
+                    href="#">Auctions</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
+                    href="#">Valuation</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="px-5 py-2 text-slate-500 dark:text-slate-400 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined" data-icon="map">map</span>
+                    Map View
+                </button>
+                <div class="h-8 w-px bg-slate-200 dark:bg-slate-800"></div>
+                <a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white transition-colors flex items-center gap-2"
+                    href="{% url 'login' %}">
+                    <span class="material-symbols-outlined text-xl">account_circle</span>
+                    <span class="text-sm font-semibold">Login</span>
+                </a>
+                <button
+                    class="px-6 py-2 bg-primary text-on-primary font-semibold rounded-lg hover:scale-95 duration-200 ease-in-out ml-2">
+                    List Property
+                </button>
+            </div>
+        </div>
+    </nav>
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section class="relative h-[870px] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img class="w-full h-full object-cover"
+                    data-alt="Wide panoramic view of rolling green hills and a distant mountain range during golden hour with soft sunlight"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_qsAmbo3gx5V3gQKB1bW3qeP0CVHBDG5seCGqzW-xxlj_gsAJ7Gi8WrRQaQuDu8bQuOcgqhx_7u5HMFPH1dNveCYvpC0CfK_nXn2RwNfYzuTLpbqKg9Mp6V2EXxqW3uGBOfc5ZaHYhvGpZ8cJvFqrsjSVm1Gbp7mEBrmBD3_FB0JAzm4mMW8RvGLpwaMt6Cbhe4t0EipSc323eWCCex7Y-keIntMnO4z4qOGFwviCwtMFTXQnpXq3JdmZ1rVRDh3etTHqenL4whUq" />
+                <div class="absolute inset-0 bg-gradient-to-b from-primary/40 via-transparent to-background"></div>
+            </div>
+            <div class="relative z-10 w-full max-w-4xl px-8 text-center">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tighter mb-8 drop-shadow-lg">
+                    Find Your Forever <br /> <span class="text-secondary-fixed">Landscape.</span>
+                </h1>
+                <!-- Premium Search Bar -->
+                <div
+                    class="bg-surface-container-lowest natural-bloom rounded-full p-2 flex flex-col md:flex-row items-center gap-2 max-w-3xl mx-auto border border-white/20">
+                    <div class="flex-1 flex items-center px-6 gap-3 w-full">
+                        <span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+                        <input class="w-full bg-transparent border-none focus:ring-0 text-on-surface py-4 text-lg"
+                            placeholder="Search by location, land type, or features..." type="text" />
+                    </div>
+                    <div class="hidden md:block w-px h-8 bg-surface-variant"></div>
+                    <button
+                        class="w-full md:w-auto px-8 py-4 bg-primary text-on-primary rounded-full font-bold text-lg hover:opacity-90 transition-all">
+                        Explore
+                    </button>
+                </div>
+                <div class="mt-8 flex justify-center gap-6 text-white/90 font-medium">
+                    <span class="flex items-center gap-2"><span class="material-symbols-outlined text-sm"
+                            data-icon="filter_hdr">filter_hdr</span> Mountain Plots</span>
+                    <span class="flex items-center gap-2"><span class="material-symbols-outlined text-sm"
+                            data-icon="water">water</span> Coastal Front</span>
+                    <span class="flex items-center gap-2"><span class="material-symbols-outlined text-sm"
+                            data-icon="agriculture">agriculture</span> Agricultural</span>
+                </div>
+            </div>
+        </section>
+        <!-- Featured Land Listings - Bento Grid Style -->
+        <section class="max-w-screen-2xl mx-auto px-8 py-24 bg-surface">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div class="max-w-2xl">
+                    <p class="label-md text-secondary font-bold uppercase tracking-widest mb-4">Curated Selections</p>
+                    <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-primary">Featured Land Listings
+                    </h2>
+                </div>
+                <button
+                    class="group flex items-center gap-2 text-primary font-bold border-b-2 border-primary/20 pb-1 hover:border-primary transition-all">
+                    View All Marketplace
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform"
+                        data-icon="arrow_forward">arrow_forward</span>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <!-- Large Feature Card -->
+                <div
+                    class="md:col-span-8 group relative overflow-hidden rounded-xl bg-surface-container-lowest natural-bloom aspect-[16/10] md:aspect-auto">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        data-alt="Stunning aerial view of a pristine forest clearing with a winding river and mist-covered mountains in the distance"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNKZuKQikRCPz-q2CViraH9FMqSE5y1TsNflKKgroHWnOZ9Vks4ZkU7tA71tw1BmUn4OUHS28NRQrQd6NEzfmv7l4wzhd5-KFcanVS_ylHUm2vUDE1w-ZBB3F_eKn7RdTOwc4kfamyDGXf3ZZkTP_XBUf_6eTneNjvrzT70OkniV3OzVw2fXujmXzeQ3a2Wn3m7dEkPH2zehKeiYjwlVMftXC1_RQPzvQRLUDqll0AlI9zhz_hoq44JxC3qf-KdGgJgd8lgc-kjhKG" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity">
+                    </div>
+                    <div class="absolute bottom-0 left-0 p-8 text-white w-full">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <span
+                                    class="bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold mb-3 inline-block">PREMIUM
+                                    LISTING</span>
+                                <h3 class="text-3xl font-bold mb-2">Highland Plateau Estate</h3>
+                                <p class="text-white/80 flex items-center gap-2"><span
+                                        class="material-symbols-outlined text-sm"
+                                        data-icon="location_on">location_on</span> Aspen, Colorado</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-white/70">Starting at</p>
+                                <p class="text-3xl font-black">$2,450,000</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Side Column Cards -->
+                <div class="md:col-span-4 flex flex-col gap-8">
+                    <div class="bg-surface-container-lowest rounded-xl natural-bloom overflow-hidden group">
+                        <div class="h-48 overflow-hidden">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Vibrant green vineyard rows stretching toward a rustic farmhouse under a clear blue sky"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAArlKfOcRcsi9V2uHwfdp4yer_S-BEzmd6ZtyRsKCc4qMj31VMdzG75TseuBbAWXeDV-a7OrdFrdP4R4nKzBYhZCH_E2pECeXCOINoL-ohnwjEzb8bETOjmN-_KB3hGHT2fAtzbU-xEuIhzHDzFztt5DdAsTVTdb1987iB8DG3JQje9f2fTw1Y1aSuhGv9CdJk4pv62GBax7p1ivIEkPj9IpdowWoND9ofU4aQwQWtDWChVnTgjaHvzWt7l9k6SH4fj_a5mS_fLX18" />
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold mb-1">Napa Valley Vineyard</h4>
+                            <p class="text-on-surface-variant text-sm mb-4">42 Acres • Agricultural Zoning</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-primary font-bold">$1,200,000</span>
+                                <button class="text-secondary font-bold text-sm flex items-center gap-1">Details <span
+                                        class="material-symbols-outlined text-xs"
+                                        data-icon="chevron_right">chevron_right</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest rounded-xl natural-bloom overflow-hidden group">
+                        <div class="h-48 overflow-hidden">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Azure blue ocean waves gently lapping against a private sandy beach cove with palm trees"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDF8vOQzC3lQMqdZCmcn2U8QSLvDR8nNplFy7Ssjcwlrxz2orO0lP-LSFdppvKgZM6TP-vLECjqgp1mi5kIpCtFP6Jb0Hu3w3fxmPmwXe41lCgfgj8GQWqXfuzHLKblfOGhC8iMSxHbUddCDsVdmuGH8C_qbMvQAyQULr6JkUvvKqMihuh1nyHrY3lawx_ZzVwmP2SLKCs2gNZONDnt37n4vBoytCF5RkXL3WhSTXtMlf_tAUevW2qFy4uRi4AAeyu9eOZM3H8qwZRV" />
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold mb-1">Azure Coastline Parcel</h4>
+                            <p class="text-on-surface-variant text-sm mb-4">12 Acres • Waterfront</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-primary font-bold">$3,890,000</span>
+                                <button class="text-secondary font-bold text-sm flex items-center gap-1">Details <span
+                                        class="material-symbols-outlined text-xs"
+                                        data-icon="chevron_right">chevron_right</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- New Properties Section - Asymmetric Layout -->
+        <section class="bg-surface-container-low py-24 overflow-hidden">
+            <div class="max-w-screen-2xl mx-auto px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                    <div class="relative">
+                        <div
+                            class="absolute -top-12 -left-12 w-64 h-64 bg-secondary-container/30 rounded-full blur-3xl z-0">
+                        </div>
+                        <div class="relative z-10 grid grid-cols-2 gap-4">
+                            <img class="rounded-xl shadow-xl mt-12 hover:-translate-y-2 transition-transform duration-500"
+                                data-alt="Modern architectural house with clean lines, large glass windows, and a minimalist concrete facade at twilight"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgzYB-tFov3kOZSPxE-ahrVYIrPEquvyTlfvkCZ-JgPzu0uSCFBtFE-MugOlfNMXLom3UWBYa-khwqsjAytg347m2ZJoCzuXww0aCdDyvbZLm4z6s_ubIv_eqWnH2OaB9oIGehJxppseUZV4EIrroZm_LGS0jaSN4ADtZiL-iLRmXdkBWlTbStCUg6MSSFVPb76JD427vnJsuevrTHn-UCgUFcoENE_ZGwO3MJeeFjDmDS-BAyBnx3ZzAXesp0YSsF16T8rQGGbZAE" />
+                            <img class="rounded-xl shadow-xl hover:-translate-y-2 transition-transform duration-500"
+                                data-alt="Luxurious modern home interior with open floor plan, high-end furniture, and floor-to-ceiling windows showing nature"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm-8KzslwnyzfmF-cQpRCk1Nub_zZs9_FHb2gBqa_Gm8m_GRrZQTql-bVMZPRVudcQXNngJQ2sb1rt9UePcuTgdffd_XtGrcqRBdZP8LCezz-Rl_YNPqfqvD0BDN42c6_Pf1UKecmGDnFFZ3l_wcJaTEK14ZR14OKddqZt7MSjh6Sw44NsPZFrjaM0tq9FQHzEaKaPjSGedtSGPZC_jmW9VCiGjE9rmMcbmKTQJzVh1TQYhXSertKjGB_jRspl4Z9WaeFos8v5Nx-3" />
+                        </div>
+                    </div>
+                    <div class="space-y-8">
+                        <div>
+                            <p class="label-md text-primary font-bold uppercase tracking-widest mb-4">Newly Listed Homes
+                            </p>
+                            <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-primary leading-tight">
+                                Modern Living <br /> Meets Natural Serenity</h2>
+                        </div>
+                        <p class="text-lg text-on-surface-variant leading-relaxed">
+                            Discover our latest collection of architectural masterpieces. Each property is selected for
+                            its unique relationship with the surrounding landscape, ensuring a lifestyle of
+                            uncompromising beauty and peace.
+                        </p>
+                        <div class="space-y-6">
+                            <!-- Horizontal Card -->
+                            <div
+                                class="bg-surface-container-lowest p-6 rounded-xl flex gap-6 items-center natural-bloom border-l-4 border-secondary">
+                                <div class="w-24 h-24 rounded-lg overflow-hidden shrink-0">
+                                    <img class="w-full h-full object-cover"
+                                        data-alt="Sleek modern cabin in a pine forest"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWviUudscIYiqYWJOnlqSaZwqqLvYU0RK_JdRrlq22tSM3IMqc3BibQriHWumrJL2edyI3sla-byIM87dSXwWvKXTBqhkkUswQV4rQykdx7zWyg_9ZKIPaKlhmLsf1ioQpvUbuCnlh-ER7ZC5Ow5lMQdf_tp6-Iys_1P8aJ1vvkEo7D6VNgxGadmV9AUNZvdsqaKI2M-hkUmcmBxYBS-xZ7yLh9QfAhCcmnCmQ0SlFaZ6YKYBSGa7u7TS-AV8HGoU-Xbr9hTky-9y9" />
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-lg">The Glass Pavilion</h5>
+                                    <p class="text-sm text-on-surface-variant mb-1">Seattle, WA • 4,200 sqft</p>
+                                    <p class="text-primary font-black">$1,850,000</p>
+                                </div>
+                                <button class="material-symbols-outlined text-outline hover:text-primary"
+                                    data-icon="favorite">favorite</button>
+                            </div>
+                            <div
+                                class="bg-surface-container-lowest p-6 rounded-xl flex gap-6 items-center natural-bloom border-l-4 border-primary">
+                                <div class="w-24 h-24 rounded-lg overflow-hidden shrink-0">
+                                    <img class="w-full h-full object-cover"
+                                        data-alt="Desert modern villa with infinity pool"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD40DH-oiXR65oCtWZDONGVXEFpMFkNIrOO8BdxXHtyhNbWAkmYw-WWidI-9ju6uxchNIa4oyIx4ik0eGU_xn82eJb0Dx_3e7ZMlEbhHBeCpPZ1aI_ZXOmG9U8__xZ5MZ1D6vjc0OTLlobfYM7ZRBMBGx--Zsch_fKqJvIe-wfWcmFEXmkJq34srfbFkGGihHCVPTpwcKsmTmF0wzT85MJUgCdMC6-pWv-w0IX4Yb4iOCjT-nCL2g-hfLmZRsT_7-2IhTHigjEtsvp_" />
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-lg">Joshua Tree Sanctuary</h5>
+                                    <p class="text-sm text-on-surface-variant mb-1">Palm Springs, CA • 2,800 sqft</p>
+                                    <p class="text-primary font-black">$1,420,000</p>
+                                </div>
+                                <button class="material-symbols-outlined text-outline hover:text-primary"
+                                    data-icon="favorite">favorite</button>
+                            </div>
+                        </div>
+                        <div class="pt-4">
+                            <button
+                                class="px-8 py-4 bg-primary text-on-primary font-bold rounded-lg hover:shadow-lg transition-all">
+                                Explore All Properties
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Map View Teaser -->
+        <section class="max-w-screen-2xl mx-auto px-8 py-24">
+            <div class="bg-primary-container rounded-3xl overflow-hidden flex flex-col md:flex-row shadow-2xl">
+                <div class="p-12 md:w-1/2 flex flex-col justify-center">
+                    <h3 class="text-3xl font-extrabold text-white mb-6">Experience Interactive Valuation</h3>
+                    <p class="text-on-primary-container text-lg mb-8 leading-relaxed">
+                        Use our proprietary GIS mapping tool to visualize terrain, zoning layers, and soil quality in
+                        real-time. Make data-driven decisions on your next land acquisition.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button
+                            class="bg-secondary-container text-on-secondary-container px-6 py-3 rounded-lg font-bold flex items-center gap-2 hover:opacity-90 transition-all">
+                            <span class="material-symbols-outlined" data-icon="explore">explore</span>
+                            Open Map View
+                        </button>
+                        <button
+                            class="bg-white/10 text-white px-6 py-3 rounded-lg font-bold border border-white/20 hover:bg-white/20 transition-all">
+                            Request Demo
+                        </button>
+                    </div>
+                </div>
+                <div
+                    class="md:w-1/2 h-[400px] md:h-auto grayscale contrast-125 opacity-80 hover:grayscale-0 transition-all duration-700">
+                    <img class="w-full h-full object-cover"
+                        data-alt="Close up topographic map texture with elegant contour lines and mountain peak markers"
+                        data-location="Aspen"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRKm-EZtulKMEfqqjxJ9rzGB6pxJFXcxWhMYIVVCTlDJCrJVlwl88pCXYPO5kTUHiNWfr2n92EluRJWSOlU8C78R6yQLhZI22JAE93th2-M5t7Tb3g826J2-gWE_37ECNb5U99SmAhAPFMmQsxf78qqqSY9HQ9RoSc0xcGE8fdvJIS-2wySDYwAm-eipgEUi9j4NDCDDvcdWTNZOXAIP3FTxuYDpCpGLQk-2BuGAfa1Lp9yFeP-aIPFj7wt2G5QQwNhqIQCNHaDwEu" />
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-slate-50 dark:bg-slate-950 w-full border-t-0 font-manrope leading-relaxed">
+        <div class="w-full px-8 py-12 flex flex-col md:flex-row justify-between items-center max-w-screen-2xl mx-auto">
+            <div class="mb-8 md:mb-0">
+                <div class="text-lg font-black text-slate-900 dark:text-slate-50 mb-2">Modern Estate</div>
+                <p class="text-slate-500 dark:text-slate-400 text-sm max-w-xs">© 2024 Modern Estate. Licensed Brokerage.
+                </p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-8 md:gap-12">
+                <a class="text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-300 transition-all text-sm"
+                    href="#">Terms of Service</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-300 transition-all text-sm"
+                    href="#">Privacy Policy</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-300 transition-all text-sm"
+                    href="#">Fair Housing</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-300 transition-all text-sm"
+                    href="#">Cookie Preferences</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-300 transition-all text-sm"
+                    href="#">Contact Support</a>
+            </div>
+            <div class="mt-8 md:mt-0 flex gap-4">
+                <span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer transition-all"
+                    data-icon="facebook">social_leaderboard</span>
+                <span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer transition-all"
+                    data-icon="language">language</span>
+                <span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer transition-all"
+                    data-icon="share">share</span>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
